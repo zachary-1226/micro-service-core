@@ -1,0 +1,18 @@
+$controller:
+  - fallback: {"message":"Hello"}
+    name: main_controller
+    cors: "*"
+  - fallback: {"status":"OK"}
+    name: status_controller
+  - fallback: 69
+    name: int_controller
+    cache: "max-age=3600, public"
+server:
+  port: 8080
+  $service:
+    - controller: main_controller
+      route: /Greeting
+    - controller: status_controller
+      route: /status
+    - controller: int_controller
+      route: /int
